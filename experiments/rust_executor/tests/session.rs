@@ -457,7 +457,8 @@ fn prompt_disposition_and_http_contract_share_the_same_session_step() {
     let mut client = Client::new(&resources, &predicates);
     let mut direct = Session::new(&resources, &predicates);
     for (text, prompt, status) in [
-        ("Hello.", Prompt::Legacy, "refused"),
+        ("Hello.", Prompt::Native, "waiting"),
+        ("Blue ideas sleep.", Prompt::Native, "refused"),
         (RATE, Prompt::Native, "waiting"),
         ("What else?", Prompt::Native, "refused"),
         (AMOUNTS, Prompt::Native, "waiting"),
@@ -4505,4 +4506,54 @@ fn unrelated_messages_leave_reported_amounts_alone() {
     // Recorded when it was installed. Wrong ones were wrong before it, too.
     assert!(kept >= 114, "{kept}");
     assert!(wrong.len() <= 12, "{wrong:#?}");
+}
+
+#[test]
+#[ignore = "uses the installed readers"]
+fn a_person_is_remembered_and_a_result_is_carried_on() {
+    let (r, l) = resources();
+    for chat in [
+        &[("I'm Sam, by the way.", "Sam"), ("Actually, it's Samir, not Sam.", "Samir"), ("What's my name?", "Samir"), ("Forget my name.", "cleared"), ("What's my name?", "haven't told me")][..],
+        &[("My name is Priya and I like hiking and jazz.", "Priya"), ("I don't like olives.", "olives"), ("Do I like olives?", "No."), ("Do I like tennis?", "haven't told me"), ("What do I like?", "hiking and jazz")],
+        &[("My name is Sam. I have 5 limes.", "Sam"), ("How many limes do I have?", "5"), ("What's my name?", "Sam")],
+        &[("42 * 30", "1260"), ("times 30", "37800"), ("divide it by 6", "6300"), ("why?", "37800 ÷ 6")],
+        &[("Sam has 5 apples. Ann has 3 more than Sam. How many does Ann have?", "8"), ("double that", "16"), ("What's my name?", "haven't told me")],
+        &[("times 30", "Which number")],
+        &[("I am tired.", ""), ("What's my name?", "haven't told me")],
+        &[("Who are you?", "Corollary"), ("What can you do?", "amounts")],
+    ] {
+        let mut s = Session::new(&r, &l);
+        for (say, want) in chat {
+            let reply = s.reply(say).unwrap();
+            assert!(reply.text.contains(want), "{say}: {}", reply.text);
+        }
+    }
+}
+
+/// Runs Lean where it is installed. A wrong verdict is never allowed.
+#[test]
+#[ignore = "uses the installed readers"]
+fn claims_are_proved_refuted_or_left_open() {
+    let lines: Vec<&str> = include_str!("claims.txt").lines().filter(|l| !l.starts_with('#')).collect();
+    let check = |part: usize| {
+        let (r, l) = resources();
+        let (mut right, mut lean) = (0, false);
+        for line in lines.iter().skip(part).step_by(5) {
+            let (truth, text) = line.split_once('|').unwrap();
+            let reply = Session::new(&r, &l).reply(text).unwrap();
+            let said = reply.proof.as_ref().map_or(String::new(), |p| p.evidence_json());
+            lean |= said.contains(r#""lean":""#);
+            let given = if said.contains(r#""answer":true"#) { "T" } else if said.contains(r#""answer":false"#) { "F" } else { "" };
+            assert!(given.is_empty() || given == truth, "{line}: {}", reply.text);
+            right += usize::from(given == truth);
+        }
+        (right, lean)
+    };
+    let check = &check;
+    let all: Vec<(usize, bool)> = std::thread::scope(|s| {
+        let parts: Vec<_> = (0..5).map(|i| s.spawn(move || check(i))).collect();
+        parts.into_iter().map(|p| p.join().unwrap()).collect()
+    });
+    let right: usize = all.iter().map(|a| a.0).sum();
+    assert!(right >= if all[0].1 { 240 } else { 80 }, "{right}");
 }

@@ -3628,6 +3628,27 @@ def build_server(
     return server, engine
 
 
+def ordinary_lines() -> list[str]:
+    """What `corollary/ordinary` can do here. Each line was just tried."""
+    if not ordinary_available():
+        return [f"{ORDINARY_MODEL}: OFF. Build and qualify the Rust session first."]
+    lines = [f"{ORDINARY_MODEL} (use this one):"]
+    for what, turns, want in (
+        ("amounts and calculation", ["12 * 3", "times 2"], "72"),
+        ("names and tastes", ["My name is Sam.", "What's my name?"], "Sam"),
+    ):
+        session = ordinary_native.Session()
+        text = [session.reply(turn)["text"] for turn in turns][-1]
+        lines.append(f"  {'ON ' if want in text else 'OFF'} {what}")
+    proof = ordinary_native.Session().reply("Prove that p or not p")
+    lean = (proof["evidence"].get("proof") or {}).get("lean")
+    lines.append(
+        f"  ON  proofs, checked by Lean {lean}" if lean
+        else "  OFF proofs: Lean is not installed here. Counterexamples still work."
+    )
+    return lines
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -3684,6 +3705,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     matrix = engine.matrix
     print(f"corollary chat skin on http://{HOST}:{server.server_port}/v1")
+    for line in ordinary_lines():
+        print(line)
+    print("corollary/kernel (the older model, which works from the corpus alone):")
     for line in matrix.render():
         print(line)
     print(f"usage block: {engine.tokens.reason}")

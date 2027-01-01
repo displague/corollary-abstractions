@@ -65,6 +65,8 @@ pub(crate) struct Problem {
     pub(crate) domain: Domain,
     pub(crate) given: Vec<Claim>,
     pub(crate) goal: Claim,
+    /// "Can it be ...?" The goal then says that it never is.
+    pub(crate) exists: bool,
 }
 
 impl Num {
@@ -227,6 +229,8 @@ enum Verdict {
     Unknown,
     /// No counterexample, and no Lean to ask.
     Unchecked,
+    /// Rust found a counterexample that Lean would not confirm.
+    Disputed,
     /// Two readings with different answers.
     Unclear,
 }
@@ -237,6 +241,7 @@ pub struct Proof {
     verdict: Verdict,
     text: String,
     statement: String,
+    exists: bool,
 }
 
 impl Proof {
@@ -245,7 +250,8 @@ impl Proof {
         let (against, met) = problem.against();
         let verdict = match against {
             Some(at) => match lean::accepts(&write::refutation(problem, &at)) {
-                Some(false) => Verdict::Unknown,
+                // Lean and Rust disagree, so neither is believed.
+                Some(false) => Verdict::Disputed,
                 // Exact arithmetic settles it without Lean.
                 _ => Verdict::Fails(at),
             },
@@ -255,6 +261,9 @@ impl Proof {
                 None => Verdict::Unchecked,
             },
         };
+        if problem.exists {
+            return Self::possible(problem, verdict, statement);
+        }
         let reading = problem.over() + &write::shown(problem);
         let read = format!("I read it as: {reading}.");
         let text = match &verdict {
@@ -265,8 +274,27 @@ impl Proof {
             Verdict::Unknown => format!("I don't know. {read} I found no counterexample, and Lean couldn't finish a proof."),
             Verdict::Unchecked => format!("I can't say for sure. {read} I found no counterexample, but Lean isn't installed here to check a proof."),
             Verdict::Unclear => read,
+            Verdict::Disputed => format!("I don't know. {read} I found values that seem to break it, but Lean didn't confirm them."),
         };
-        Self { reading, verdict, text, statement }
+        Self { reading, verdict, text, statement, exists: false }
+    }
+
+    fn possible(problem: &Problem, verdict: Verdict, statement: String) -> Self {
+        let mut shown = problem.clone();
+        if let Claim::Not(goal) = &problem.goal {
+            shown.goal = (**goal).clone();
+        }
+        let given: Vec<_> = shown.given.drain(..).collect();
+        let goal = given.into_iter().rev().fold(shown.goal.clone(), |g, c| Claim::And(Box::new(c), Box::new(g)));
+        shown.goal = goal;
+        let over = problem.over().replacen("for all ", "are there ", 1);
+        let reading = format!("{}with {}", over.trim_end_matches(", ").to_owned() + " ", write::shown(&shown));
+        let text = match &verdict {
+            Verdict::Proved => format!("No, never. I read it as: {reading}? Lean checked the proof that there are none."),
+            Verdict::Fails(at) => format!("Yes. I read it as: {reading}? For example, {}.", problem.at(at)),
+            _ => format!("I don't know. I read it as: {reading}? I found no example, and no proof that there is none."),
+        };
+        Self { reading, verdict, text, statement, exists: true }
     }
 
     fn kind(&self) -> Kind {
@@ -292,9 +320,15 @@ impl Proof {
             Verdict::Unknown => "unknown",
             Verdict::Unchecked => "unchecked",
             Verdict::Unclear => "unclear",
+            Verdict::Disputed => "disputed",
         };
         format!(
-            r#"{{"verdict":"{verdict}","reading":{},"statement":{},"lean":{}}}"#,
+            r#"{{"verdict":"{verdict}","answer":{},"reading":{},"statement":{},"lean":{}}}"#,
+            match self.verdict {
+                Verdict::Proved => if self.exists { "false" } else { "true" },
+                Verdict::Fails(_) => if self.exists { "true" } else { "false" },
+                _ => "null",
+            },
             quoted(&self.reading),
             quoted(&self.statement),
             lean::version().map_or("null".into(), |v| format!("\"{v}\"")),
@@ -303,7 +337,7 @@ impl Proof {
 }
 
 impl Problem {
-    fn failing(&self, at: &[Ratio]) -> String {
+    fn at(&self, at: &[Ratio]) -> String {
         let text = |r: Ratio| r.text().split(" (").next().unwrap_or_default().to_owned();
         let parts: Vec<_> = self
             .names
@@ -311,11 +345,16 @@ impl Problem {
             .zip(at)
             .map(|(n, r)| if self.domain == Domain::Logic { format!("{n} {}", if r.n == 1 { "true" } else { "false" }) } else { format!("{n} = {}", text(*r)) })
             .collect();
-        let with = match &parts[..] {
+        match &parts[..] {
             [] => String::new(),
-            [one] => format!("With {one}, "),
-            [rest @ .., last] => format!("With {} and {last}, ", rest.join(", ")),
-        };
+            [one] => one.clone(),
+            [rest @ .., last] => format!("{} and {last}", rest.join(", ")),
+        }
+    }
+
+    fn failing(&self, at: &[Ratio]) -> String {
+        let text = |r: Ratio| r.text().split(" (").next().unwrap_or_default().to_owned();
+        let with = if self.names.is_empty() { String::new() } else { format!("With {}, ", self.at(at)) };
         let mut goal = &self.goal;
         while let Claim::If(_, b) = goal {
             goal = b;
@@ -357,7 +396,7 @@ impl Proofs {
                 write::shown(problem),
                 write::shown(other)
             );
-            return Some((Proof { reading: write::shown(problem), verdict: Verdict::Unclear, text: text.clone(), statement: String::new() }, Kind::Clarify, text));
+            return Some((Proof { reading: write::shown(problem), verdict: Verdict::Unclear, text: text.clone(), statement: String::new(), exists: false }, Kind::Clarify, text));
         }
         let proof = Proof::of(problem);
         self.last = Some(proof.clone());

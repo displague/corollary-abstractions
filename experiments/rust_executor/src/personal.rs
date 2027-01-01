@@ -109,6 +109,11 @@ fn plain(words: &[Word], most: usize) -> bool {
 }
 
 fn name(words: &[Word]) -> Option<String> {
+    // "My name is really long."
+    let stressed = words.first().is_some_and(|w| w.key == "really") && !words.last().is_some_and(|w| w.shown.starts_with(char::is_uppercase));
+    if stressed {
+        return None;
+    }
     let words = bare(words, &["actually", "just", "really"], CLOSE);
     let words = any(&["* for short", "* not *", "* and not *"], words).map_or(words, |f| f[0]);
     let words = bare(words, &[], CLOSE);
@@ -150,6 +155,7 @@ impl Personal {
         } else {
             said.truncate(1);
         }
+        said.dedup_by(|a, b| a.text == b.text);
         let text = said.iter().map(|s| s.text.as_str()).collect::<Vec<_>>().join(" ");
         if said.is_empty() {
             return None;
@@ -179,6 +185,21 @@ impl Personal {
     }
 
     fn sentence(&mut self, m: &Heard, words: &[Word], asks: bool, naming: bool) -> Option<Vec<Said>> {
+        // "I live in Oslo and work as a nurse": "I" is said once.
+        if words.first().is_some_and(|w| w.key == "i") {
+            for i in 2..words.len().saturating_sub(1) {
+                if words[i].key == "and" && VERBS.contains(&words[i + 1].key.as_str()) {
+                    let before = self.clone();
+                    let rest = [&words[..1], &words[i + 1..]].concat();
+                    if let Some(first) = self.clause(m, &words[..i], asks, naming)
+                        && let Some(rest) = self.sentence(m, &rest, asks, self.naming)
+                    {
+                        return Some(std::iter::once(first).chain(rest).collect());
+                    }
+                    *self = before;
+                }
+            }
+        }
         if let Some(s) = self.clause(m, words, asks, naming) {
             return Some(vec![s]);
         }
@@ -273,7 +294,7 @@ impl Personal {
         (!out.is_empty()).then(|| out.join(" "))
     }
 
-    fn question(&mut self, _: &Heard, words: &[Word], _asks: bool) -> Option<Said> {
+    fn question(&mut self, m: &Heard, words: &[Word], _asks: bool) -> Option<Said> {
         // "Do you remember what my name is?" asks "what is my name?"
         let inner = any(
             &[
@@ -307,6 +328,23 @@ impl Personal {
         {
             self.naming = true;
             return tells(self.named());
+        }
+        if let Some(f) = any(&["is my name *", "am i *"], w)
+            && let Some(asked) = name(f[0])
+            && (w[0].key == "is" || asked.starts_with(char::is_uppercase))
+        {
+            return tells(match &self.name {
+                Some(n) if n.eq_ignore_ascii_case(&asked) => format!("Yes. {}", self.named()),
+                Some(_) => format!("No. {}", self.named()),
+                None => self.named(),
+            });
+        }
+        if any(&["what is my name backwards|backward|reversed", "can|could|would you ?please spell|say|write my name backwards|backward", "spell|say|write my name backwards|backward"], words).is_some() {
+            self.naming = true;
+            return tells(match &self.name {
+                Some(n) => format!("{n} backwards is {}.", titled(&n.to_lowercase().chars().rev().collect::<String>())),
+                None => self.named(),
+            });
         }
         if any(&["?how do|did|would you|i spell my name", "how is my name spelled|spelt", "can|could|would you ?please spell my name", "spell my name"], words).is_some() {
             self.naming = true;
@@ -388,6 +426,11 @@ impl Personal {
         if let Some(f) = self.about(&what) {
             return tells(format!("You said \"{}.\"", f.said));
         }
+        // It was mentioned, but not in a way that was read.
+        let mentioned = m.turns[..m.turn].iter().any(|t| t.to_lowercase().split(|c: char| !c.is_alphanumeric()).any(|x| what.split(' ').any(|w| w != "name" && singular(x) == w)));
+        if mentioned {
+            return None;
+        }
         // "What is my total?" is not a question about the person.
         (inner || what.ends_with("name") || w.last().is_some_and(|w| matches!(w.key.as_str(), "called" | "named")) || RELATED.iter().any(|r| what.split(' ').any(|w| w == *r)))
             .then(|| tells(format!("You haven't told me about your {} in this chat.", shown(f[0]))))?
@@ -416,6 +459,10 @@ impl Personal {
     }
 
     fn statement(&mut self, m: &Heard, w: &[Word], naming: bool, opened: bool) -> Option<Said> {
+        if any(&["?you ?can|should|could forget|delete|erase everything|all|anything ?that ?you ?know|remember|have ?about ?me", "forget|delete|erase all|everything ?that i ?have said|told ?you ?about ?me|myself", "forget ?about me", "forget who i am", "delete my data|information|details", "forget ?all my details|data|information"], w).is_some() {
+            *self = Self::default();
+            return says("I've cleared what you told me about yourself from this chat. Amounts you told me are still here.");
+        }
         if let Some(f) = any(&["?you ?can|should forget|delete|erase|drop my *", "forget what|that i said|told ?you ?about my *", "do not remember my *", "forget what my * is"], w) {
             let what = subject(f[0]);
             return says(match what.as_str() {
@@ -447,6 +494,14 @@ impl Personal {
             let before = self.tastes.len();
             self.tastes.retain(|t| !t.thing.to_lowercase().contains(&what));
             return (self.tastes.len() < before).then(|| says("I've cleared that from this chat."))?;
+        }
+        // "It's Samir, not Sam."
+        if let Some(f) = any(&["it|that is * ?, not *", "it|that should be * ?, not *", "my name is * ?, not *", "i am * ?, not *", "* ?, not *"], w)
+            && self.name.is_some()
+            && name(f[1]) == self.name
+            && let Some(n) = name(f[0])
+        {
+            return self.call(n);
         }
         // Names.
         if let Some(f) = any(&["my ?real|actual|full|first name is not * ?, ?but ?it is *", "i am not * ?, ?but i am *", "it is not * ?, ?but it is *", "not * ?, it is *", "not * ?, *"], w)
@@ -537,6 +592,14 @@ impl Personal {
                 return (!vague && plain(f[0], 8)).then(|| self.keep((*about).into(), shown(f[0]), w))?;
             }
         }
+        // "I have two cats named Milo and Juno" is also an amount.
+        if let Some(f) = any(&["i ?also have|own|got two|three|four|five|2|3|4|5 * called|named *"], w)
+            && RELATED.iter().any(|r| subject(f[0]) == *r)
+            && plain(f[1], 6)
+        {
+            self.keep(subject(f[0]), shown(f[1]), w);
+            return None;
+        }
         // "My dog's name is Rex", "I have a cat called Tom".
         if let Some(f) = any(&["my * is|are ?called|named *", "i ?also have|own|got a|an ?pet *  called|named *", "i ?also have|own|got a|an ?pet * called|named *", "i ?also have|own|got a|an ?pet * whose name is *", "the name of my * is *", "i named my * *", "i call my * *"], w) {
             let what = subject(f[0]);
@@ -550,6 +613,12 @@ impl Personal {
                     && what.split(' ').any(|x| t.to_lowercase().split(|c: char| !c.is_alphanumeric()).any(|y| singular(y) == x))
             });
             let dated = what.contains("birthday") && f[1].len() <= 5;
+            // "My sister is flying in" is news, not who she is.
+            let called = w.iter().any(|w| matches!(w.key.as_str(), "name" | "called" | "named" | "name's"));
+            let person = PEOPLE.contains(&what.split(' ').next_back().unwrap_or_default());
+            if !called && person && !(f[1][0].shown.starts_with(char::is_uppercase) || matches!(f[1][0].key.as_str(), "a" | "an")) {
+                return None;
+            }
             return (related && !reported && plain(f[0], 4) && (dated || plain(f[1], 6))).then(|| self.keep(what, shown(f[1]), w))?;
         }
         None
@@ -575,6 +644,15 @@ const RELATED: &[&str] = &[
     "instrument", "sport", "band", "grandma", "grandpa", "kid", "baby", "cousin", "aunt", "uncle", "roommate", "doctor",
 ];
 
+const VERBS: &[&str] = &["live", "work", "study", "play", "like", "love", "hate", "enjoy", "speak", "drive", "do", "am", "teach", "prefer", "have", "go", "dislike", "really", "also"];
+
+const PEOPLE: &[&str] = &[
+    "dog", "cat", "pet", "fish", "hamster", "rabbit", "bunny", "parrot", "bird", "horse", "turtle", "puppy", "kitten",
+    "snake", "lizard", "wife", "husband", "partner", "girlfriend", "boyfriend", "sister", "brother", "mother", "mom",
+    "mum", "father", "dad", "son", "daughter", "friend", "teacher", "boss", "band", "grandma", "grandpa", "kid", "baby",
+    "cousin", "aunt", "uncle", "roommate", "doctor",
+];
+
 /// "I'm a bit lost", "I'm an hour late".
 const NO_TRADE: &[&str] = &[
     "bit", "little", "lot", "few", "couple", "and", "for", "from", "of", "on", "at", "with", "that", "can", "per", "daily",
@@ -585,7 +663,7 @@ type About = (&'static str, &'static [&'static str], &'static [&'static str]);
 const ABOUT: &[About] = &[
     ("live", &["i ?currently|now live|stay in|on|near|at|by *", "i ?just|recently moved to *", "i am based|living in *"], &["where do i ?currently live|stay", "where am i based|living", "where i live", "what city|town|country|state|place do i live in", "which city|town|country|state do i live in", "what is my city|hometown|country"]),
     ("from", &["i am ?originally from *", "i come from *", "i grew up in *", "i was born in *"], &["where am i ?originally from", "where do i come from", "where i am from", "where did i grow up", "where was i born", "what country am i from"]),
-    ("work", &["i ?currently work as|at|in|for *", "i am a|an *", "my job|profession|occupation is *", "i earn my living as *", "i am ?currently working as|at *", "i teach *", "i do * for a living", "i run|own a|an *", "i am ?currently studying to|be ?be *"], &["what do i do", "what do i do for a|my ?living|work|job", "what i do ?for ?a ?living|work", "what is|was my job|occupation|profession|role|career|work", "where do i work", "what kind|sort|type of work|job do i do|have", "what my job is", "where i work", "what am i", "what do i teach", "what do i work as|in"]),
+    ("work", &["i ?currently work as|at|in|for *", "i am a|an *", "my job|profession|occupation is *", "i earn my living as *", "i am ?currently working as|at *", "i teach *", "i do * for a living", "i run|own a|an *", "i am ?currently studying to|be ?be *"], &["what do i do", "what do i do for ?a|my living|work|job", "what i do ?for ?a ?living|work", "what is|was my job|occupation|profession|role|career|work", "where do i work", "what kind|sort|type of work|job do i do|have", "what my job is", "where i work", "what am i", "what do i teach", "what do i work as|in"]),
     ("study", &["i ?am ?currently study|studying *", "i go to *", "i major|majored in *", "my major is *"], &["what do|am i study|studying", "what is my major", "where do i go to school", "what school do i go to"]),
     ("play", &["i play ?the *"], &["what ?instrument|sport|game|position do i play", "which ?instrument|sport|game do i play"]),
     ("speak", &["i speak *"], &["what|which language|languages do i speak"]),
@@ -626,7 +704,7 @@ fn itself(w: &[Word], _asks: bool) -> Option<Said> {
         return tells("I don't have tastes to choose by, so that one is yours. If it turns on numbers, tell me them and I'll compare.");
     }
     if has(&["will|can|do you remember ?me|this|that|it|my|what|everything ?name|i|said|told ?you ?next|tomorrow|later ?time|chat|week", "how long do|will|can you remember ?this|that|me|it|things|for", "do you save|store|keep ?my|this|our ?data|chat|conversation|chats|information", "do you remember our last|previous ?chat|conversation"]) && w.len() > 3 {
-        return tells("I keep what you tell me for this chat only. A new chat or a reset starts empty.");
+        return says("I keep what you tell me for this chat only. A new chat or a reset starts empty.");
     }
     (w.iter().map(|w| w.key.as_str()).eq(["got", "it"])
         || w.len() <= 3 && has(&["awesome|nice|perfect|neat|sweet|wow|amazing|excellent|brilliant|interesting|good ?job|one|work", "that is|was awesome|nice|perfect|neat|great|cool|good|amazing|right|correct", "sounds good", "makes sense", "no|not worries|problem|bad", "never mind", "nevermind"]))

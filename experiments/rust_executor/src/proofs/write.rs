@@ -1,5 +1,5 @@
 //! A parsed claim as Lean code, and as text for people.
-use super::*;
+use super::{read::zero, *};
 use std::fmt::Write as _;
 
 const FIELD: &str = "{α : Type} [Field α] [LE α] [LT α] [Std.LawfulOrderLT α] [Std.IsLinearOrder α] [OrderedRing α] ";
@@ -13,7 +13,7 @@ fn lean_num(n: &Num, at: Option<(&[Ratio], &str)>) -> String {
         Num::Sub(a, b) => format!("({} - {})", go(a), go(b)),
         Num::Mul(a, b) => format!("({} * {})", go(a), go(b)),
         Num::Div(a, b) => format!("({} / {})", go(a), go(b)),
-        Num::Pow(a, n) => format!("({} ^ {n})", go(a)),
+        Num::Pow(a, n) => format!("({} ^ ({n} : Nat))", go(a)),
         Num::Neg(a) => format!("(-{})", go(a)),
     }
 }
@@ -83,8 +83,84 @@ pub(super) fn refutation(p: &Problem, at: &[Ratio]) -> String {
     format!("theorem t : ¬ {} := by first | decide | grind | simp\n", lean(&whole(p), Some((at, kind))))
 }
 
+/// One over a positive number is positive.
+const INVERSE: &str = "open Lean.Grind in
+theorem inverse {α : Type} [Field α] [LE α] [LT α] [Std.LawfulOrderLT α] [Std.IsLinearOrder α] [OrderedRing α] (x : α) (h : 0 < x) : ∃ y, x * y = 1 ∧ 0 < y := by
+  refine ⟨x⁻¹, by grind, ?_⟩
+  have := OrderedRing.mul_nonneg (Std.le_of_lt h) (OrderedRing.sq_nonneg (a := x⁻¹))
+  have : x * x⁻¹ ^ 2 = x⁻¹ := by grind
+  grind
+";
+
+/// The top and bottom of a fraction, with no divisions left in either.
+fn fraction(n: &Num) -> (Num, Num) {
+    let one = Num::Is(Ratio::whole(1));
+    let times = |a: Num, b: Num| if a == one { b } else if b == one { a } else { Num::Mul(Box::new(a), Box::new(b)) };
+    match n {
+        Num::Add(a, b) | Num::Sub(a, b) => {
+            let ((an, ad), (bn, bd)) = (fraction(a), fraction(b));
+            let (top, other) = (Box::new(times(an, bd.clone())), Box::new(times(bn, ad.clone())));
+            (if matches!(n, Num::Add(..)) { Num::Add(top, other) } else { Num::Sub(top, other) }, times(ad, bd))
+        }
+        Num::Mul(a, b) => {
+            let ((an, ad), (bn, bd)) = (fraction(a), fraction(b));
+            (times(an, bn), times(ad, bd))
+        }
+        Num::Div(a, b) => {
+            let ((an, ad), (bn, bd)) = (fraction(a), fraction(b));
+            (times(an, bd), times(ad, bn))
+        }
+        Num::Pow(a, k) => {
+            let (top, bottom) = fraction(a);
+            (Num::Pow(Box::new(top), *k), if bottom == one { one } else { Num::Pow(Box::new(bottom), *k) })
+        }
+        Num::Neg(a) => {
+            let (top, bottom) = fraction(a);
+            (Num::Neg(Box::new(top)), bottom)
+        }
+        Num::Var(_) | Num::Is(_) => (n.clone(), one),
+    }
+}
+
+/// An order between fractions: multiply by the bottom, then divide again.
+fn cleared(goal: &Claim, p: &Problem, given: &[Claim], pad: &str, out: &mut String) {
+    let Claim::Rel(r, a, b) = goal else { return };
+    let (big, small, strict) = match r {
+        Rel::Ge => (a, b, false),
+        Rel::Gt => (a, b, true),
+        Rel::Le => (b, a, false),
+        Rel::Lt => (b, a, true),
+        _ => return,
+    };
+    let gap = Num::Sub(Box::new(big.clone()), Box::new(small.clone()));
+    let (top, bottom) = fraction(&gap);
+    let mut open = false;
+    bottom.each(&mut |n| open |= matches!(n, Num::Var(_)));
+    if !open {
+        return;
+    }
+    let text = |n: &Num| lean_num(n, None);
+    let (sign, name) = if strict { ("<", "mul_pos") } else { ("≤", "mul_nonneg") };
+    let (d1, d2) = (format!("{pad}   "), format!("{pad}     "));
+    let _ = writeln!(out, "{pad} | (\n{d1}have bottom : 0 < {} := by", text(&bottom));
+    leaf(&zero(Rel::Gt, bottom.clone()), p, given, &d2, out);
+    let _ = writeln!(out, "{d1}have top : 0 {sign} {} := by", text(&top));
+    leaf(&zero(if strict { Rel::Gt } else { Rel::Ge }, top.clone()), p, given, &d2, out);
+    let positive = if strict { "pos" } else { "(Std.le_of_lt pos)" };
+    let _ = writeln!(
+        out,
+        "{d1}obtain ⟨y, one, pos⟩ := inverse _ bottom\n{d1}have all := OrderedRing.{name} top {positive}\n{d1}have same : {} * y = {} := by grind\n{d1}grind)",
+        text(&top),
+        text(&gap)
+    );
+}
+
 pub(super) fn proof(p: &Problem) -> String {
-    let mut out = String::from("set_option linter.all false\nopen Lean.Grind in\n");
+    let mut out = String::from("set_option linter.all false\n");
+    if p.domain == Domain::Reals && !denominators(&p.goal, &p.given).is_empty() {
+        out.push_str(INVERSE);
+    }
+    out.push_str("open Lean.Grind in\n");
     let _ = writeln!(out, "{} := by", statement(p));
     if p.names.is_empty() {
         out.push_str("  first | decide | grind | simp");
@@ -137,6 +213,9 @@ fn leaf(goal: &Claim, p: &Problem, given: &[Claim], pad: &str, out: &mut String)
     let divides = goal.any(&|c| matches!(c, Claim::Divides(..)));
     if integers && divides {
         witnesses(goal, p, given, pad, out);
+    }
+    if !integers {
+        cleared(goal, p, given, pad, out);
     }
     let orders = |c: &Claim| c.any(&|c| matches!(c, Claim::Rel(r, ..) if *r != Rel::Eq && *r != Rel::Ne));
     if orders(goal) || given.iter().any(orders) {
@@ -219,6 +298,14 @@ fn witnesses(goal: &Claim, p: &Problem, given: &[Claim], pad: &str, out: &mut St
         tries.push(format!("x{v}"));
         tries.push(format!("-x{v}"));
     }
+    let mut constants = BTreeSet::new();
+    goal.numbers(&mut |n| {
+        if let Num::Is(r) = n && r.d == 1 {
+            constants.insert(r.n);
+        }
+    });
+    let more: Vec<_> = k.iter().flat_map(|k| constants.iter().map(move |c| format!("({c}) * {k}"))).collect();
+    tries.splice(k.len()..k.len(), more);
     tries.extend(["0".into(), "1".into()]);
     for t in tries.iter().take(40) {
         let _ = writeln!(out, "{pad} | ({opened}exact ⟨{t}, by grind⟩)");

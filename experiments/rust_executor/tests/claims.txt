@@ -1,0 +1,302 @@
+# answer|claim. T true, F false, U not a claim it can check.
+T|Prove that the sum of two even numbers is even.
+T|Is the sum of two odd numbers always even?
+F|Is the product of two odd numbers even?
+T|Is it true that (a+b)^2 = a^2 + 2ab + b^2?
+F|Is it true that (a+b)^2 = a^2 + b^2?
+T|If p implies q and q implies r, does p imply r?
+F|If p implies q, does q imply p?
+T|If p implies q, does not q imply not p?
+T|Does p and q imply p?
+F|does p or q imply p
+T|Is "not (p and q)" equivalent to "not p or not q"?
+T|Is not (p or q) the same as not p and not q?
+T|Prove p or not p
+F|Is p and not p ever true?
+T|Show that x^2 >= 0 for all real x.
+T|Prove that a^2 + b^2 >= 2ab.
+F|Prove that x^2 > 0 for every real number x
+T|If x > 2, is x^2 > 4?
+F|If x^2 > 4, is x > 2?
+T|Prove that n(n+1) is even for every integer n.
+T|Show that n^3 - n is divisible by 6 for all integers n
+T|If n is odd, then n^2 is odd. Is that right?
+T|If n^2 is even, must n be even?
+F|If n is divisible by 2, is it divisible by 4?
+T|If n is divisible by 6, is n divisible by 3?
+T|If a divides b and b divides c, does a divide c?
+T|If a divides b and a divides c, prove that a divides b + c.
+F|if a divides bc, does a divide b or c?
+T|Is a + b = b + a?
+F|is a - b = b - a?
+T|Prove that a*(b+c) = a*b + a*c
+T|Verify that (x-1)(x+1) = x^2 - 1
+T|Show that the product of two consecutive integers is always even.
+T|Is the sum of three consecutive integers divisible by 3?
+T|Is every multiple of 4 even?
+F|Is every even number a multiple of 4?
+T|For positive x and y, if x < y then x^2 < y^2
+F|if x < y then x^2 < y^2, true or false?
+T|Prove that the square of an even number is divisible by 4
+T|Prove that the square of an odd number leaves remainder 1 when divided by 8
+T|can you prove that if x = y then x + z = y + z?
+T|If x*y = 0, then x = 0 or y = 0
+F|If xy = 0, must x be 0?
+T|check whether p and (p implies q) implies q
+T|(p -> q) <-> (not p or q), is this a tautology?
+F|(p -> q) <-> (q -> p), is this a tautology?
+T|Is 2 + 2 = 4?
+F|Prove that 2 + 2 = 5
+T|Is 7 odd?
+T|Prove 17 is not divisible by 5
+T|For all real numbers a, b, c, a^2 + b^2 + c^2 >= ab + bc + ca.
+T|Prove that x + 1/x >= 2 for x > 0
+T|If x is a positive real number, x + 1/x is at least 2.
+T|is it true that the sum of an even number and an odd number is odd?
+T|Is an even number plus an odd number always odd?
+T|is an odd number times an odd number odd?
+F|Is the difference of two odd numbers odd?
+T|Prove that a^3 - b^3 = (a-b)(a^2+ab+b^2)
+T|x^2 - 2x + 1 >= 0 for all x. Is that true?
+T|prove x^2 + 2x + 2 > 0
+F|is 2x always greater than x?
+T|If x > 0, is 2x > x?
+T|Suppose p or q. Suppose not p. Does q follow?
+T|Given p or q, and not p, does q follow?
+T|If p or q is true and p is false, is q true?
+T|If it is not the case that p or q, then not p. Right?
+T|Let n be an even integer. Prove that n^2 is even.
+T|Let a and b be odd integers. Show that a*b is odd.
+T|Let x and y be real numbers with x < y. Prove that x < (x+y)/2.
+F|Is n^2 + n + 41 always odd and bigger than 50?
+T|n^2 + n + 41 is odd for every integer n, right?
+T|Show that 3 divides n^3 + 2n
+T|Prove that if n is an integer then n^2 + n is even
+U|Prove that there are infinitely many primes
+U|Prove that the square root of 2 is irrational
+U|Is every prime number odd?
+U|prove that the sum of angles in a triangle is 180 degrees
+U|Is there an even number that is odd?
+U|Prove that some integer is even
+T|a < b and b < c implies a < c
+T|Is a times b equal to b times a?
+T|Is the square of a negative number positive?
+F|Is the cube of a negative number positive?
+T|Is the product of two negative numbers positive?
+F|is the sum of a positive number and a negative number always positive
+F|Is 1/x < 1 for all x > 0?
+T|Is a/b = (2a)/(2b) when b is not zero?
+F|does a/b + c/d = (a+c)/(b+d)?
+T|hey can you check something for me: if a = b and b = c then a = c?
+T|I think the sum of any two even integers is even. Is that correct?
+F|I think the sum of any two odd integers is odd. Is that correct?
+T|Adding two odd numbers always gives an even number, right?
+F|Multiplying two odd numbers always gives an even number, right?
+T|If you add two even numbers, is the result always even?
+T|If you multiply an even number by an odd number, is the result even?
+F|If I square a number, is the result always bigger than the number?
+T|Squaring any real number gives a nonnegative number. True?
+T|Does squaring an odd number always give an odd number?
+T|if both p and q are true, is p true?
+T|If p is false, is p and q false?
+F|If p is true, is p and q true?
+T|if p is true, is p or q true?
+T|Is it true that p implies p?
+T|Prove the contrapositive law: if p implies q then not q implies not p
+T|Prove that if p then p or q
+F|Is p or q equivalent to p and q?
+F|Does not p or not q mean the same as not p and not q?
+T|Is p and (q or r) equivalent to (p and q) or (p and r)?
+T|Is p or (q and r) the same as (p or q) and (p or r)?
+F|Is p and (q or r) equivalent to (p and q) or r?
+T|Show (a - b)(a + b) = a^2 - b^2
+F|Show (a + b)(a + b) = a^2 + b^2
+T|Is 3(x + 2) equal to 3x + 6?
+F|Is 3(x+2) equal to 3x + 2?
+F|Is (x+1)^2 the same as x^2 + 1?
+T|Is (x+1)^2 equal to x^2 + 2x + 1 for every x?
+T|does x + x = 2x?
+F|does x * x = 2x?
+T|For any integer n, is 2n even?
+T|For any integer n, is 2n + 1 odd?
+F|Is 3n always odd?
+T|Is n + (n+1) always odd?
+T|If n is a multiple of 10, is it a multiple of 5?
+F|If a number is a multiple of 5, is it a multiple of 10?
+T|If a number is divisible by 4, is it divisible by 2?
+F|If a number is divisible by 2 and by 3, is it divisible by 12?
+T|If a number is divisible by 2 and by 3, is it divisible by 6?
+T|If n is divisible by both 2 and 5 then n is divisible by 10. True or false?
+T|Is every multiple of 9 a multiple of 3?
+F|Is every multiple of 3 a multiple of 9?
+T|Every multiple of 6 is a multiple of 3. Correct?
+T|Prove: if x > y then x + 1 > y + 1.
+F|If x > y, is xz > yz?
+T|If x > y and z > 0, is xz > yz?
+T|If a > b and c > d, then is a + c > b + d?
+F|If a > b and c > d, then is a - c > b - d?
+T|If 2x + 3 = 11, does x = 4?
+F|If 2x + 3 = 11, does x = 5?
+T|If x^2 = 9, does x = 3 or x = -3?
+F|If x^2 = 9, does x = 3?
+T|If x + y = 10 and x - y = 2, is x = 6?
+T|If x < 0, is -x > 0?
+F|Is -x always negative?
+T|if x is negative then x squared is positive
+T|Is x squared plus one always positive?
+T|Is n squared at least n for all whole numbers n?
+F|Is x^2 >= x for all real x?
+T|Is the average of two real numbers a and b, (a+b)/2, between them if a < b?
+T|x/2 + x/2 = x, right?
+F|is 1/(a+b) = 1/a + 1/b?
+T|If x is not 0, is x/x = 1?
+F|Is the square root of x always less than x?
+T|Is 91 divisible by 7?
+F|Is 91 a multiple of 11?
+T|Is 2^5 = 32?
+T|Is 3/4 greater than 2/3?
+F|Is 0.5 equal to 1/3?
+T|Is 0.1 + 0.2 = 0.3?
+T|The product of any integer and zero is zero, isn't it?
+T|Is zero even?
+F|Is zero positive?
+T|n(n+1)(n+2) is divisible by 6 for every integer n. Is this true?
+T|Prove that n^5 - n is divisible by 5
+F|Is n^2 - n + 11 always divisible by 3?
+T|For all integers a and b, if a + b is even then a - b is even.
+T|If a + b is odd, is one of them even?
+T|Is a*b even whenever a is even?
+T|a*b is odd only if a is odd, correct?
+F|If a*b is even, is a even?
+T|If a*b is even, is a even or b even?
+T|If a divides b, does a divide 3b?
+F|If a divides b, does b divide a?
+F|Can the sum of two odd numbers be odd?
+T|Can x^2 be less than x?
+F|Can n^2 be negative?
+U|My sister says p is a nice letter, is that true?
+U|Is there a largest number?
+U|Is it true that Paris is the capital of France?
+U|Prove that you are smart
+U|Is x always bigger than Tom's age?
+U|Is the number of apples even?
+U|If Sam is 10 and Ann is older than Sam, is Ann older than 10?
+U|Is it true that I have 5 limes?
+U|If it rains, will it be wet?
+U|Prove that the sum of two primes is even
+U|Show that x is usually positive
+U|Is almost every integer less than 100?
+U|Prove that a continuous function is differentiable
+U|If n is prime, is n odd?
+U|Is n^2 even for exactly one n?
+U|If f(x) = x^2, is f(2) = 4?
+U|Is the sum of two consecutive primes even?
+T|If p or q is true, and p is false, then q is true. Is that valid?
+F|If p or q is true and p is true, does it follow that q is false?
+T|Assume p implies q. Assume p. Does q follow?
+F|Assume p implies q. Assume q. Does p follow?
+T|If p then q. If q then r. Does p imply r?
+T|Given that p implies q and not q, is p false?
+T|If p implies q and r implies s, does p and r imply q and s?
+F|If not p then not q, so does p imply q?
+T|Either p or not p. True?
+F|p and not p, true?
+T|Is it impossible for p and not p to both be true?
+T|Is not not p equivalent to p?
+T|p -> (q -> p)
+T|(p & q) -> (p | q)
+F|(p | q) -> (p & q)
+T|((p -> q) & (q -> r)) -> (p -> r), tautology?
+T|Is ~(p | q) equivalent to ~p & ~q?
+F|Is ~(p & q) equivalent to ~p & ~q?
+T|!(p && q) == (!p || !q)?
+T|p ∧ q → q ∧ p
+T|p only if q means p implies q, right?
+T|q if p is equivalent to p implies q?
+F|if p then q is the same as if q then p, right?
+T|if p then q is the same as if not q then not p, right?
+T|if p and q then r, is equivalent to, if p then if q then r?
+T|Is p if and only if q equivalent to q if and only if p?
+F|Is it always true that p implies q or p implies not q is false?
+T|Prove that 1 + 1 = 2.
+T|Prove 10 > 3
+F|Prove that 3 > 10
+T|Is 15 a multiple of 5?
+T|Is 3 a factor of 12?
+F|Is 12 a factor of 3?
+T|Is 100 - 1 odd?
+T|The square of any integer is never negative.
+T|Show that no number squared is negative
+T|If x is between 0 and 1, is x^2 < x?
+T|If 0 < x < 1 then x^2 < x. Correct?
+T|If 0 < x and x < 1, prove x^2 < x
+F|If x < 1, is x^2 < 1?
+T|If x > 1, is 1/x < 1?
+T|If x and y are positive, is x + y positive?
+T|If x and y are both negative, is x*y positive?
+T|If x and y are both odd, is x + y even?
+F|If x and y are both even, is x + y odd?
+T|If x and y are even then xy is divisible by 4
+T|Prove that the difference of two squares a^2 - b^2 equals (a+b)(a-b)
+T|(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3, is this right?
+T|Is (a+b)^2 - (a-b)^2 = 4ab?
+T|4ab <= (a+b)^2 for all real a and b?
+F|Is |x| = x?
+T|(x + y)/2 >= 2xy/(x+y) for positive x and y
+T|For all real numbers x there is x + 0 = x
+T|Is a - (b - c) = a - b + c?
+F|Is a - (b - c) = a - b - c?
+F|Is a/(b/c) = (a/b)/c?
+T|Is (a*b)*c = a*(b*c)?
+T|is multiplication commutative: ab = ba?
+T|Is -(-x) = x?
+T|Is (-x)^2 = x^2?
+F|Is -x^2 = x^2?
+F|Is (-x)^3 = x^3?
+T|Is the product of three consecutive integers divisible by 6?
+T|Is the product of an even number and any integer even?
+T|Is the sum of an odd number and its square even?
+T|Is the sum of an integer and its square even?
+T|Is twice any integer even?
+F|Is half of any even number even?
+T|Is an odd number plus 1 even?
+T|If I add 1 to an odd number, do I get an even number?
+T|If you double an integer, is the result even?
+T|If we square an even number, is the result divisible by 4?
+F|If you subtract an odd number from an even number is the result even?
+T|If you subtract an odd number from an even number is the result odd?
+T|n^2 - n is even for all n in the integers
+T|for all n, n^2 mod 4 is 0 or 1
+T|n^2 is divisible by 4 or leaves remainder 1 when divided by 4
+T|for every integer n, either n or n+1 is even
+F|for every integer n, both n and n+1 are even
+T|If 3 divides n, does 9 divide n^2?
+T|If n is not even, is n odd?
+T|Every integer is even or odd.
+F|Every integer is even.
+T|Is every integer even or odd?
+F|No integer is even.
+T|No integer is both even and odd. True?
+F|Are all multiples of 3 odd?
+T|Are all multiples of 8 multiples of 4?
+T|Are there integers x and y with x + y = 7?
+U|Is there a smallest positive real number?
+T|Could x^2 equal 4?
+F|Can an even number be odd?
+T|Is it possible for x^2 to be less than x?
+T|Can two odd numbers add up to an even number?
+F|Is a + b = a?
+F|Is a + 1 = a?
+U|Is a dog an animal?
+U|Is a banana a fruit?
+U|are you sure?
+U|is that true?
+U|Is she older than me?
+U|Is 5 a lot?
+U|Is it 5?
+U|If I have 5 limes and eat 2, do I have 3?
+U|Is I greater than a?
+U|Is 10 apples more than 5?
+U|Do I have more limes than lemons?
+U|Is 7 prime?
+U|If Amy has x limes and gives 2 away, does she have x - 2?

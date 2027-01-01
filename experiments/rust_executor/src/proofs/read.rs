@@ -97,6 +97,8 @@ fn lex(raw: &str) -> Option<Vec<Tok>> {
             '&' => (S("and"), if next == '&' { 2 } else { 1 }),
             '∨' => (S("or"), 1),
             '|' if next == '|' => (S("or"), 2),
+            '|' if c.iter().any(|c| "&~¬→∧↔".contains(*c)) || text.contains("->") || text.contains("=>") => (S("or"), 1),
+            '|' if c.iter().filter(|c| **c == '|').count() == 1 => (S("divides"), 1),
             '∣' => (S("divides"), 1),
             '¬' | '~' => (S("not"), 1),
             '!' if next.is_ascii_alphabetic() || next == '(' => (S("not"), 1),
@@ -116,7 +118,8 @@ fn lex(raw: &str) -> Option<Vec<Tok>> {
             }
             '(' | '[' => (S("("), 1),
             ')' | ']' => (S(")"), 1),
-            ',' | ':' | ';' => (S(","), 1),
+            ':' => (S(":"), 1),
+            ',' | ';' => (S(","), 1),
             '.' | '?' | '!' => {
                 i += 1;
                 if c[i..].iter().any(|c| c.is_alphanumeric()) && !quoted {
@@ -164,7 +167,8 @@ struct State {
 struct Reader {
     logic: bool,
     /// Which of the ways to group an unclear sentence: "and" before "or",
-    /// the last "then" first, "equivalent" before "if".
+    /// the last "then" first, "equivalent" before "if", "are false" as
+    /// "are both false".
     way: u8,
     left: Cell<usize>,
     /// Single letters in the message.
@@ -214,7 +218,7 @@ fn request(mut t: &[Tok]) -> (Vec<Vec<Tok>>, bool) {
     }
     // "..., right?"
     for p in [
-        "is this|that|it true|correct|right|valid", "is this|that|it always true|correct", "true or false", "right|correct|true|yes|no|agree", "is that so", "is this|that a tautology", "prove it", "can you prove it|this|that",
+        "is this|that|it true|correct|right|valid", "is this|that|it always true|correct", "true or false", "right|correct|true|yes|no|agree", "is that so", "is this|that a tautology", "tautology|valid", "prove it", "can you prove it|this|that", "is|does not it|that|this", "are|do not they",
         "please",
     ] {
         let p: Vec<&str> = p.split(' ').collect();
@@ -249,7 +253,7 @@ pub(crate) fn wants_proof(raw: &str) -> bool {
 /// Every way to read the claim. They must agree before anything is said.
 pub(super) fn claims(raw: &str) -> Vec<Problem> {
     let mut out: Vec<Problem> = vec![];
-    for way in 0..8 {
+    for way in 0..16 {
         if let Some(p) = claim(raw, way)
             && !out.contains(&p)
         {
@@ -268,8 +272,40 @@ fn claim(raw: &str, grouping: u8) -> Option<Problem> {
     if t.len() > 70 || t.len() < 3 {
         return None;
     }
-    let (ways, asked) = request(&t);
+    if t.windows(4).any(|x| matches!(w(Some(&x[0])), "f" | "g" | "h") && x[1] == S("(") && x[3] == S(")") && !matches!(x[2], S(_))) {
+        return None; // A function, not a product.
+    }
+    let t = actions(aside(&t));
+    let (mut ways, asked) = request(&t);
+    let (mut exists, mut never) = (false, false);
+    for way in &mut ways {
+        if w(way.first()) == "no" && class(way, 1).is_some() || is(way, 0, "is|are no") && class(way, 2).is_some() {
+            let at = usize::from(w(way.first()) != "no");
+            way[at] = W("every".into());
+            never = true;
+        }
+        if matches!(w(way.first()), "can" | "could") && way.len() > 3 {
+            way.remove(0);
+            exists = true;
+        } else if is(way, 0, "is it possible that|for") {
+            way.drain(..5);
+            if let Some(i) = way.iter().position(|x| w(Some(x)) == "to") {
+                way.remove(i);
+            }
+            exists = true;
+        } else if way.len() > 5 && is(way, way.len() - 2, "ever true") && w(way.first()) == "is" {
+            way.truncate(way.len() - 2);
+            way.remove(0);
+            exists = true;
+        }
+    }
     let opens = matches!(w(t.first()), "if" | "is" | "are" | "does" | "do" | "for" | "let" | "suppose" | "given" | "must" | "assuming" | "assume") || t.iter().any(|x| matches!(w(Some(x)), "implies" | "iff"));
+    let opens = opens
+        || exists
+        || never
+        || matches!(w(t.first()), "every" | "all" | "any")
+        || ["the sum|product|square|cube|difference of", "twice any|every"].iter().any(|p| is(&t, 0, p))
+        || (1..t.len()).any(|i| is(&t, i, "for all|every|any"));
     if !asked && !(raw.trim_end().ends_with('?')) && !opens {
         return None;
     }
@@ -281,13 +317,127 @@ fn claim(raw: &str, grouping: u8) -> Option<Problem> {
             let mut s = State::default();
             let Some(rest) = r.domains(way, &mut s) else { continue };
             if let Some(goal) = r.claim(&rest, &mut s)
-                && let Some(p) = r.finish(goal, s)
+                && let Some(mut p) = r.finish(goal, s)
             {
+                if never {
+                    if exists || p.goal.any(&|c| matches!(c, Claim::If(..) | Claim::Iff(..))) {
+                        return None;
+                    }
+                    p.goal = not(p.goal);
+                }
+                if exists {
+                    if p.goal.any(&|c| matches!(c, Claim::If(..) | Claim::Iff(..))) {
+                        return None;
+                    }
+                    p.goal = not(p.goal);
+                    p.exists = true;
+                }
                 return Some(p);
             }
         }
     }
     None
+}
+
+/// "Quick question:" says nothing about the claim.
+fn aside(t: &[Tok]) -> &[Tok] {
+    const IDLE: &[&str] = &[
+        "hey", "hi", "can", "could", "you", "please", "check", "something", "this", "for", "me", "quick", "question", "one", "prove", "the", "law", "theorem", "claim", "statement", "following", "is", "it", "true", "false", "or", "here", "a",
+        "another", "next", "my", "homework", "says", "verify", "show", "identity", "contrapositive", "distributive", "commutative", "associative", "statements", "i", "wonder", "wondering", "was", "help", "with", "consider", "now", "ok", "and", "need", "proof", "of", "logic", "math", "algebra",
+        "multiplication", "addition", "that", "property",
+    ];
+    match t.iter().position(|x| *x == S(":")) {
+        Some(i) if t[..i].iter().all(|x| IDLE.contains(&w(Some(x)))) && t.len() > i + 2 => &t[i + 1..],
+        _ => t,
+    }
+}
+
+/// "If you add two odd numbers, is the result even?" and "squaring an odd
+/// number gives an odd number" are about a sum and a square.
+fn actions(t: &[Tok]) -> Vec<Tok> {
+    let words = |p: &str| p.split(' ').map(|x| W(x.into())).collect::<Vec<_>>();
+    let noun = |x: &str| match x {
+        "add" | "adding" => Some("the sum of"),
+        "subtract" | "subtracting" => Some("minus"),
+        "multiply" | "multiplying" => Some("the product of"),
+        "square" | "squaring" => Some("the square of"),
+        "cube" | "cubing" => Some("the cube of"),
+        "double" | "doubling" => Some("twice"),
+        _ => None,
+    };
+    let joined = |t: &[Tok], name: &str| -> Vec<Tok> { t.iter().map(|x| if matches!(w(Some(x)), "by" | "to" | "with") && name != "twice" { W("and".into()) } else { x.clone() }).filter(|x| w(Some(x)) != "together").collect() };
+    let mut t: Vec<Tok> = t.iter().map(|x| if *x == S(":") { S(",") } else { x.clone() }).collect();
+    for i in 0..t.len() {
+        if matches!(w(t.get(i)), "if" | "when" | "whenever")
+            && matches!(w(t.get(i + 1)), "you" | "i" | "we" | "someone")
+            && let Some(name) = noun(w(t.get(i + 2)))
+            && let Some(end) = (i + 3..t.len()).find(|&j| matches!(w(t.get(j)), "," | "then" | "is" | "do" | "does" | "will" | "you"))
+        {
+            let part = &t[i + 3..end];
+            let np = if name == "minus" {
+                // "Subtract a from b" is b - a.
+                let Some(from) = part.iter().position(|x| w(Some(x)) == "from") else { return t };
+                [vec![S("(")], part[from + 1..].to_vec(), vec![S("-")], part[..from].to_vec(), vec![S(")")]].concat()
+            } else {
+                [vec![S("(")], words(name), joined(part, name), vec![S(")")]].concat()
+            };
+            let mut rest = t[end..].to_vec();
+            while matches!(w(rest.first()), "," | "then") {
+                rest.remove(0);
+            }
+            let mut out = t[..i].to_vec();
+            let mut used = false;
+            let mut j = 0;
+            while j < rest.len() {
+                let len = ["the result|answer|sum|product|square|cube|total", "it", "do|will you|i|we always get", "you|i|we will always get", "you|i|we always get", "do|will you|i|we get", "you|i|we will get", "you|i|we get"]
+                    .iter()
+                    .find(|p| !used && is(&rest, j, p))
+                    .map(|p| (p.split(' ').count(), p.ends_with("get")));
+                if let Some((len, get)) = len {
+                    out.extend(np.clone());
+                    if get {
+                        out.push(W("is".into()));
+                    }
+                    used = true;
+                    j += len;
+                } else {
+                    out.push(rest[j].clone());
+                    j += 1;
+                }
+            }
+            if used {
+                return gives(out);
+            }
+        }
+    }
+    if let Some(i) = (0..t.len()).find(|&i| w(t.get(i)).ends_with("ing") && noun(w(t.get(i))).is_some_and(|n| n != "minus"))
+        && let Some(end) = (i + 1..t.len()).find(|&j| matches!(w(t.get(j)), "always" | "is" | "gives" | "give" | "makes" | "make" | "produces" | "produce" | "results" | "result" | "yields" | "yield"))
+    {
+        let name = noun(w(t.get(i))).unwrap_or_default();
+        let np = [vec![S("(")], words(name), joined(&t[i + 1..end], name), vec![S(")")]].concat();
+        t.splice(i..end, np);
+    }
+    gives(t)
+}
+
+fn gives(t: Vec<Tok>) -> Vec<Tok> {
+    let mut out: Vec<Tok> = vec![];
+    for x in t {
+        match w(Some(&x)) {
+            "gives" | "give" | "makes" | "make" | "produces" | "produce" | "yields" | "yield" => {
+                let last = (w(out.last()) == "always").then(|| out.pop()).flatten();
+                out.push(W("is".into()));
+                out.extend(last);
+            }
+            "in" if matches!(w(out.last()), "results" | "result") => {
+                out.pop();
+                out.push(W("is".into()));
+            }
+            "both" if w(out.last()) == "by" => {}
+            _ => out.push(x),
+        }
+    }
+    out
 }
 
 /// "2ab" and "xy = yx" are products. "cat" is a word.
@@ -299,8 +449,8 @@ fn spread(t: &[Tok], letters: &BTreeSet<char>) -> Vec<Tok> {
         match x {
             W(word) if (2..=4).contains(&word.len()) && !KNOWN.contains(&word.as_str()) => {
                 let (left, right) = (i.checked_sub(1).and_then(|i| t.get(i)), t.get(i + 1));
-                let edge = |x: Option<&Tok>| sign(x) || x.is_none() || matches!(x, Some(S("(" | ")" | "," | "and" | ".")));
-                if word.chars().all(|c| letters.contains(&c)) || (sign(left) || sign(right)) && edge(left) && edge(right) {
+                let edge = |x: Option<&Tok>| sign(x) || matches!(w(x), "is" | "does" | "then" | "that" | "if" | "and" | "or" | "of" | "by" | "must" | "divides" | "divide" | "are") || x.is_none() || matches!(x, Some(S("(" | ")" | "," | "and" | ".")));
+                if word.chars().all(|c| letters.contains(&c)) || (sign(left) || sign(right) || !word.contains(['a', 'e', 'i', 'o', 'u', 'y'])) && word.len() < 4 && edge(left) && edge(right) {
                     out.extend(word.chars().map(|c| W(c.into())));
                 } else {
                     out.push(x.clone());
@@ -391,7 +541,7 @@ fn implies(a: Claim, b: Claim) -> Claim {
 fn same(a: Claim, b: Claim) -> Claim {
     Claim::Iff(Box::new(a), Box::new(b))
 }
-fn zero(r: Rel, n: Num) -> Claim {
+pub(super) fn zero(r: Rel, n: Num) -> Claim {
     Claim::Rel(r, n, Num::Is(Ratio::whole(0)))
 }
 
@@ -601,7 +751,7 @@ impl Reader {
         if self.logic {
             // "for all integers" does not go with letters that stand for statements.
             return (s.domain.is_none() && s.given.is_empty() && s.general.is_empty() && (1..=6).contains(&s.names.len()))
-                .then_some(Problem { names: s.names, domain: Domain::Logic, given: vec![], goal });
+                .then_some(Problem { names: s.names, domain: Domain::Logic, given: vec![], goal, exists: false });
         }
         for word in std::mem::take(&mut s.general) {
             for i in 0..s.names.len() {
@@ -630,7 +780,7 @@ impl Reader {
                 given.push(c);
             }
         }
-        Some(Problem { names: s.names, domain, given, goal })
+        Some(Problem { names: s.names, domain, given, goal, exists: false })
     }
 
     /// One reading, with what it changed undone if it fails.
@@ -649,10 +799,18 @@ impl Reader {
 
     /// The first part may not describe a number: "if a multiple of 4 is even".
     fn one_way(&self, a: &[Tok], b: &[Tok], s: &mut State) -> Option<(Claim, Claim)> {
+        let (whole, first) = (a, a.first());
         self.attempt(s, |s| {
             let fresh = s.fresh;
             let a = self.claim(a, s)?;
-            (s.fresh == fresh).then_some(())?;
+            if s.fresh != fresh {
+                // "If a number is ..., is it ...?" is about that number.
+                let named = matches!(w(first), "a" | "an" | "any") && class(whole, 1).is_some_and(|(_, end)| matches!(w(whole.get(end)), "is" | "divides"));
+                let back = b.iter().any(|x| w(Some(x)) == "it") || ["the number", "that number", "the integer", "that integer"].iter().any(|p| (0..b.len()).any(|i| is(b, i, p)));
+                (named && back && s.fresh == 1 && s.names.len() == 1).then_some(())?;
+                let b = self.claim(b, s)?;
+                return (s.fresh == 1 && s.names.len() == 1).then_some((a, b));
+            }
             Some((a, self.claim(b, s)?))
         })
     }
@@ -683,6 +841,18 @@ impl Reader {
         }
         let top = |words: &[&str]| -> Vec<usize> { (1..t.len()).filter(|&i| d[i] == 0 && words.contains(&w(t.get(i)))).collect() };
         let first = w(t.first());
+        // Sentences are the loosest: the last one follows from the others.
+        if let Some(&i) = top(&["."]).last() {
+            let asks = matches!(w(t.get(i + 1)), "does" | "do" | "is" | "are" | "must" | "then" | "so" | "therefore" | "hence" | "thus");
+            let supposes = matches!(first, "suppose" | "assume" | "given" | "let" | "assuming");
+            let goal = &t[i + 1 + usize::from(matches!(w(t.get(i + 1)), "so" | "therefore" | "hence" | "thus"))..];
+            let mut all: Option<Claim> = None;
+            for part in t[..i].split(|x| *x == S(".")) {
+                let c = self.claim(part, s)?;
+                all = Some(all.map_or(c.clone(), |a| both(a, c)));
+            }
+            return if asks || supposes { Some(implies(all?, self.claim(goal, s)?)) } else { None };
+        }
         if self.way & 4 != 0 && let Some(c) = self.equivalent(t, &d, s) {
             return Some(c);
         }
@@ -755,6 +925,33 @@ impl Reader {
             }
         }
 
+        // "p and q is false" is about both together, unless each has its own.
+        if self.logic && matches!(w(t.last()), "true" | "false") && t.len() > 3 {
+            let truth = w(t.last()) == "true";
+            let mut end = t.len() - 1;
+            let mut each = false;
+            while matches!(w(t.get(end - 1)), "is" | "are" | "both" | "also" | "be") && end > 1 {
+                end -= 1;
+                each |= w(t.get(end)) == "both";
+            }
+            let plural = w(t.get(end)) == "are";
+            let head = &t[..end];
+            if !head.iter().any(|x| matches!(w(Some(x)), "is" | "are" | "true" | "false" | "implies" | "imply" | "iff" | "if" | "then" | "," | ".")) && head.len() > 1 {
+                if truth {
+                    return self.claim(head, s);
+                }
+                if each || plural && self.way & 8 != 0 {
+                    for i in (1..head.len()).filter(|&i| d[i] == 0 && matches!(w(t.get(i)), "and" | "or")) {
+                        if let Some((a, b)) = self.two(&head[..i], &head[i + 1..], s) {
+                            let (a, b) = (not(a), not(b));
+                            return Some(if w(t.get(i)) == "and" { both(a, b) } else { Claim::Or(Box::new(a), Box::new(b)) });
+                        }
+                    }
+                }
+                return self.denied(head, s);
+            }
+        }
+
         // Joined statements, the loosest first.
         let split = |p: &str| -> Vec<(usize, usize)> {
             let len = p.split(' ').count();
@@ -821,8 +1018,12 @@ impl Reader {
     }
 
     fn equivalent(&self, t: &[Tok], d: &[i32], s: &mut State) -> Option<Claim> {
-        for p in ["if and only if", "iff", "exactly when", "just when", "is|are logically equivalent to", "is|are equivalent to", "logically equivalent to", "equivalent to", "means the same as", "means the same thing as", "is logically =", "logically =", "="] {
-            if p.ends_with('=') && !self.logic {
+        for p in ["if and only if", "iff", "exactly when", "just when", "is|are logically equivalent to", "is|are equivalent to", "logically equivalent to", "equivalent to", "means that", "mean that", "means", "mean", "means the same as", "means =", "mean =", "mean the same as", "mean the same thing as", "means the same thing as", "is logically =", "logically =", "="] {
+            // p = q may be about statements. a = b is about numbers.
+            if p.starts_with("mean") && !p.ends_with("as") && !p.ends_with('=') && !self.logic {
+                continue;
+            }
+            if p.ends_with('=') && !(self.logic && self.letters.iter().all(|c| ('p'..='t').contains(c))) {
                 continue;
             }
             let len = p.split(' ').count();
@@ -852,12 +1053,17 @@ impl Reader {
         }
         for i in (verb + 2..t.len()).filter(|&i| d[i] == 0 && matches!(w(t.get(i)), "or" | "and")) {
             for from in verb + 1..i {
-                let rest = [&t[..from], &t[i + 1..]].concat();
+                let mut rest = [&t[..from], &t[i + 1..]].concat();
                 if let Some((a, b)) = self.attempt(s, |s| {
                     let a = self.atom(&t[..i], s)?;
                     let fresh = s.fresh;
+                    if fresh == 1 && s.names.len() == 1 && class(t, 1).is_some_and(|(_, end)| end == verb) {
+                        rest.splice(..verb, [W("it".into())]);
+                    } else if fresh > 0 {
+                        return None;
+                    }
                     let b = self.atom(&rest, s)?;
-                    (s.fresh == fresh && fresh == 0).then_some((a, b))
+                    (s.fresh == fresh).then_some((a, b))
                 }) {
                     return Some(if w(t.get(i)) == "or" { Claim::Or(Box::new(a), Box::new(b)) } else { both(a, b) });
                 }
@@ -919,6 +1125,17 @@ impl Reader {
                 })
                 .or_else(|| self.shared(t, &d, i, s));
         }
+        // "n^2 mod 4 is 1"
+        for i in (1..t.len()).filter(|&i| d[i] == 0 && w(t.get(i)) == "mod") {
+            if let [N(k), eq, N(r)] = &t[i + 1..]
+                && matches!(w(Some(eq)), "=" | "is")
+                && k.d == 1
+                && r.d == 1
+                && (1..=1000).contains(&k.n)
+            {
+                return if (0..k.n).contains(&r.n) { Some(Claim::Rest(self.number(&t[..i], s)?, k.n, r.n)) } else { None };
+            }
+        }
         // "leaves remainder 1 when divided by 8"
         for p in ["leaves a remainder of", "leaves remainder", "leaves a remainder", "has a remainder of", "has remainder", "leave a remainder of", "leave remainder", "gives remainder", "gives a remainder of"] {
             let len = p.split(' ').count();
@@ -937,7 +1154,13 @@ impl Reader {
                 }
             }
         }
-        let verb = (1..t.len()).rev().find(|&i| d[i] == 0 && matches!(w(t.get(i)), "is" | "are" | "be"))?;
+        let verb = (1..t.len()).rev().find(|&i| d[i] == 0 && matches!(w(t.get(i)), "is" | "are" | "be"));
+        // "is a even or b even"
+        if verb.is_none() && matches!(w(t.last()), "even" | "odd" | "positive" | "negative" | "zero") && t.len() > 1 {
+            let n = self.number(&t[..t.len() - 1], s)?;
+            return described(w(t.last()), &n);
+        }
+        let verb = verb?;
         if t[verb..].iter().any(|x| matches!(w(Some(x)), "or" | "and"))
             && let Some(c) = self.shared(t, &d, verb, s)
         {
@@ -957,6 +1180,15 @@ impl Reader {
         }
         if denied && rest.iter().any(|x| matches!(w(Some(x)), "and" | "or")) {
             return None;
+        }
+        // "either n or n + 1 is even"
+        if let Some(i) = (1..verb).find(|&i| d[i] == 0 && w(t.get(i)) == "or") {
+            if denied {
+                return None;
+            }
+            let fresh = s.fresh;
+            let (a, b) = (self.atom(&[&t[..i], &t[verb..]].concat(), s)?, self.atom(&t[i + 1..], s)?);
+            return (s.fresh == fresh).then(|| Claim::Or(Box::new(a), Box::new(b)));
         }
         let subjects = self.subjects(&t[..verb], s)?;
         let mut out: Option<Claim> = None;
@@ -1006,6 +1238,17 @@ impl Reader {
             }
             [adj, noun] if NOUNS.contains(&noun) => return described(adj, n),
             _ => {}
+        }
+        for p in ["strictly between", "between"] {
+            let len = p.split(' ').count();
+            if is(t, 0, p) {
+                for i in (len + 1..t.len()).filter(|&i| w(t.get(i)) == "and") {
+                    if let Some((a, b)) = self.attempt(s, |s| Some((self.number(&t[len..i], s)?, self.number(&t[i + 1..], s)?))) {
+                        return Some(both(Claim::Rel(Rel::Lt, a, n.clone()), Claim::Rel(Rel::Lt, n.clone(), b)));
+                    }
+                }
+                return None;
+            }
         }
         for (p, turned) in [("divisible by", false), ("evenly divisible by", false), ("a multiple of", false), ("multiples of", false), ("an integer multiple of", false), ("a factor of", true), ("a divisor of", true), ("factors of", true), ("divisors of", true)] {
             if is(t, 0, p) {
@@ -1114,8 +1357,27 @@ impl Reader {
             *i += 1;
         }
         let word = w(t.get(*i));
-        if word == "it" && s.names.len() == 1 && s.fresh == 0 {
-            *i += 1;
+        // "it", "the number", "the original number"
+        let back = match (word, w(t.get(*i + 1)), w(t.get(*i + 2))) {
+            ("it", ..) => 1,
+            ("its", "square" | "cube", _) => {
+                if s.names.len() != 1 {
+                    return None;
+                }
+                let power = if w(t.get(*i + 1)) == "square" { 2 } else { 3 };
+                *i += 2;
+                return Some(Num::Pow(Box::new(Num::Var(0)), power));
+            }
+            ("itself", ..) => 1,
+            ("number" | "integer", ..) if w(t.get(i.wrapping_sub(1))) == "the" => 1,
+            ("original" | "same" | "first", "number" | "integer", _) | ("that", "number" | "integer", _) => 2,
+            _ => 0,
+        };
+        if back > 0 {
+            if s.names.len() != 1 || s.fresh > 1 {
+                return None;
+            }
+            *i += back;
             return Some(Num::Var(0));
         }
         for (k, name) in ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].iter().enumerate() {
@@ -1156,7 +1418,8 @@ impl Reader {
             *i = end;
             return all.pop();
         }
-        if word.len() == 1 && word.starts_with(|c: char| c.is_ascii_lowercase()) {
+        // "I" is a person.
+        if word.len() == 1 && word.starts_with(|c: char| c.is_ascii_lowercase()) && word != "i" {
             let n = Num::Var(s.letter(word));
             *i += 1;
             return Some(n);
