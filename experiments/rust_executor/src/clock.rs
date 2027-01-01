@@ -59,6 +59,8 @@ pub(crate) fn now() -> Option<Now> {
     local()
 }
 
+const PLAIN: &[&str] = &["what", "whats", "which", "is", "it", "the", "day", "date", "today", "todays", "today's", "current", "now", "right", "of", "week", "do", "you", "know", "tell", "me", "can", "could", "this", "month", "year", "exact", "exactly", "day's"];
+
 pub(crate) fn today() -> Option<String> {
     now().map(|n| spoken(n.day))
 }
@@ -114,10 +116,12 @@ pub(crate) fn hear(w: &[Word], now: Now) -> Option<String> {
         _ if text.contains("next week") || text.contains("a week from") => 7,
         _ if text.contains("last week") || text.contains("a week ago") => -7,
         _ => match k.iter().position(|k| matches!(*k, "days" | "weeks")).and_then(|i| Some((i, k.get(i.checked_sub(1)?)?.parse::<i64>().ok()?))) {
-            Some((i, n)) => {
+            // "Rows after 20 days?" is about the rows.
+            Some((i, n)) if k.iter().enumerate().all(|(j, k)| j + 1 == i || j == i || PLAIN.contains(k) || matches!(*k, "in" | "from" | "ago" | "after" | "will" | "be" | "was")) => {
                 let n = if k[i] == "weeks" { n.checked_mul(7)? } else { n };
                 if has("ago") { -n } else { n }
             }
+            Some(_) => return None,
             None => {
                 // "What day was 4 July 1976?"
                 if let Some(f) = any(&["what|which day ?of ?the ?week is|was|will|does|did *"], w)
@@ -125,7 +129,6 @@ pub(crate) fn hear(w: &[Word], now: Now) -> Option<String> {
                 {
                     return Some(format!("{}.", spoken(to)));
                 }
-                const PLAIN: &[&str] = &["what", "whats", "which", "is", "it", "the", "day", "date", "today", "todays", "today's", "current", "now", "right", "of", "week", "do", "you", "know", "tell", "me", "can", "could", "this", "month", "year", "exact", "exactly", "day's"];
                 if !k.iter().all(|k| PLAIN.contains(k)) {
                     return None;
                 }

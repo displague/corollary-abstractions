@@ -134,7 +134,8 @@ impl Talk {
         // Once amounts were told, questions with their words are about them.
         let earlier = a_turns(around, raw);
         self.private = if earlier.iter().any(|t| tells(t)) { earlier.iter().flat_map(|t| world::pieces(t)).map(|w| world::stem(&w)).collect() } else { HashSet::new() };
-        self.mixed = counts(raw) && sentences(raw).len() > 1;
+        self.mixed = counts(raw) && sentences(raw).len() > 1
+            || raw.len() > 60 && sentences(raw).iter().flat_map(|s| &s.0).any(|w| CHANGES.contains(&w.key.as_str()) && !w.key.starts_with("chang") && !w.key.ends_with("er"));
         if !meaning::ready() || raw.chars().count() > 2000 {
             return None;
         }
@@ -558,13 +559,13 @@ impl Talk {
         if !asks && words.len() > 1 && DEEDS.contains(&words[0].key.as_str()) && book().is_some_and(|b| b.base(&words[0].key, 'v').is_some_and(|v| v == words[0].key) && (b.senses(&words[0].key, 'v').len() >= b.senses(&words[0].key, 'n').len() || matches!(words[1].key.as_str(), "me" | "my" | "us" | "the" | "this" | "that" | "a"))) && let Some(text) = self.act("errand", words, a) {
             return say(text);
         }
+        // "What's on the shelf?" only asks what is so.
+        let clear = asks && words.len() <= 6 && matches!(words[0].key.as_str(), "what" | "who" | "where") && words[1].key == "is" && !has(&["left", "gone", "wrong", "missing", "different", "now"]);
         if asks && let Some(text) = self.instead_of(words) {
-            // "What's on the shelf?" only asks what is so.
-            let clear = words.len() <= 6 && matches!(words[0].key.as_str(), "what" | "who" | "where") && words[1].key == "is" && !has(&["left", "gone", "wrong", "missing", "different", "now"]);
             return Some(Said { text, lost: true, source: false, told: false, letters: false, clear });
         }
         let text = self.lost(words, asks);
-        Some(Said { text, lost: true, source: false, told: !asks, letters: false, clear: false })
+        Some(Said { text, lost: true, source: false, told: !asks, letters: false, clear })
     }
 
     /// What Simple English Wikipedia says to a question about the world.
@@ -573,6 +574,17 @@ impl Talk {
         let words = any(&["?can|could ?you ?please tell|teach me ?something|anything|more|everything ?interesting *", "?can ?could you tell me *", "is it true ?that *", "?i want ?to know *", "?i wonder|wondering *", "tell me *"], words).map_or(words, |f| if f[0].is_empty() { words } else { f[0] });
         let own = ["i", "my", "me", "mine", "we", "our", "us", "you", "your", "yours", "myself", "yourself"];
         if words.len() < 2 || words.len() > 24 || words.iter().any(|w| own.contains(&w.key.as_str())) || self.told.knows(words) {
+            return None;
+        }
+        // "The second law of thermal dynamics" has an article under its name.
+        if let Some(f) = any(&["what|whats is|are|was|were ?the * of *", "explain|describe|state ?the * of *", "tell me ?about ?the * of *"], words).filter(|f| f[0].len() <= 3 && f[1].len() <= 4 && f[0].last().is_some_and(|w| matches!(w.key.as_str(), "law" | "laws"))) {
+            let (head, of) = (shown(f[0]).to_lowercase(), shown(f[1]).to_lowercase().replace("thermal dynamics", "thermodynamics").replace("thermo dynamics", "thermodynamics"));
+            if let Some(found) = w.about(&format!("{head} of {of}")).or_else(|| w.about(&format!("laws of {of}"))) {
+                return Some(self.quoted(found, ""));
+            }
+        }
+        // How one amount changes with another is worked out, not looked up.
+        if words.iter().any(|w| CHANGES.contains(&w.key.as_str())) && words.iter().any(|w| matches!(w.key.as_str(), "what" | "how" | "if" | "suppose")) && !words.iter().any(|w| matches!(w.key.as_str(), "climate" | "colour" | "color" | "colours" | "colors")) || any(&["cut|reduce|raise|lower * to a|one|twice|half *"], words).is_some() {
             return None;
         }
         let many = words.windows(2).any(|w| w[0].key == "how" && matches!(w[1].key.as_str(), "many" | "much" | "long" | "far" | "old" | "fast"));
@@ -615,14 +627,19 @@ impl Talk {
         }
         let found = found.or_else(|| w.answer(&asked, self.read.map(|r| r.0).filter(|_| on && self.topic.is_none())))
             .or_else(|| w.about(&shown(any(&["where|when is|are|was ?the *"], words).filter(|f| f[0].len() <= 4 && !on)?[0])))?;
+        let old = if words.iter().any(|w| matches!(w.key.as_str(), "now" | "current" | "currently" | "today" | "latest" | "president" | "minister" | "population")) { ", as of 2023" } else { "" };
+        Some(self.quoted(found, old))
+    }
+
+    /// Say it, and where it is from. "It" means this from now on.
+    fn quoted(&mut self, found: world::Found, old: &str) -> Said {
         self.why = Some(FROM_WORLD);
         self.read = Some((found.article, found.next));
         self.subject = Some(world::spoken(found.title).to_owned());
         self.topic = None;
-        let old = if words.iter().any(|w| matches!(w.key.as_str(), "now" | "current" | "currently" | "today" | "latest" | "president" | "minister" | "population")) { ", as of 2023" } else { "" };
         let it = ["It ", "He ", "She ", "They ", "His ", "Her ", "Its ", "Their "].iter().any(|p| found.text.starts_with(p));
         let found = world::Found { text: if it { format!("{}: {}", world::spoken(found.title), found.text) } else { found.text }, ..found };
-        Some(Said { text: format!("{} (Simple English Wikipedia, \"{}\"{old})", found.text, found.title), lost: false, source: true, told: false, letters: true, clear: true })
+        Said { text: format!("{} (Simple English Wikipedia, \"{}\"{old})", found.text, found.title), lost: false, source: true, told: false, letters: true, clear: true }
     }
 
     /// Something told that needs no other answer.

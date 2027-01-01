@@ -26,15 +26,24 @@ cargo build --release --manifest-path experiments/rust_executor/Cargo.toml
 python scripts/ordinary_native.py --qualify
 ```
 
-Then, once, make the files it talks with. This takes about a minute and a half:
+Then, once on this computer, get Simple English Wikipedia (157 MB). It stays in the
+Hugging Face cache and is read from there:
+
+```powershell
+hf download wikimedia/wikipedia 20231101.simple/train-00000-of-00001.parquet --repo-type dataset --revision b04c8d1ceb2f5cd4588862100d08de323dccfbaa
+```
+
+And, also once, make the files it talks with. This takes about a minute and a half:
 
 ```powershell
 .\corollary setup
 ```
 
 It reads Open English WordNet and the MiniLM model if they are already on this computer,
-and says what is missing if they are not. Without this step it still does everything
-but conversation, word meanings and the library.
+and says what is missing if they are not. What it makes lies in the same cache, under
+`assets/corollary`, so every worktree and copy of the project uses it and none needs
+its own. `COROLLARY_STORE` names another folder. Without this step it still does
+everything but conversation, word meanings, the library and facts about the world.
 
 The [release](RELEASE-v0.31.0.md#reproduce) says where the trained files come from.
 
@@ -75,6 +84,11 @@ Who thinks Rex is lazy? And whose is the bike?
 What does "ephemeral" mean?
 Is a whale a fish?
 What links the force on a spring to how far it is stretched?
+Who wrote Pride and Prejudice?
+When was it published?
+What is Ohm's law?
+What equations are the same as this?
+What day is it?
 Talk like C-3PO.
 Stop the role now. What did I tell you about Rex?
 ```
