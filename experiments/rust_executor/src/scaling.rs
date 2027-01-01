@@ -18,6 +18,13 @@ struct Law {
     conditions: &'static str,
 }
 
+impl Law {
+    /// Another law of the list, turned round.
+    fn solved(&self) -> bool {
+        SOLVED.iter().any(|s| s.2 == self.formula)
+    }
+}
+
 struct Library {
     laws: Vec<Law>,
     /// Every name of a quantity, as words.
@@ -924,7 +931,7 @@ impl Scaling {
                     LIBRARY
                         .laws
                         .iter()
-                        .filter(|l| !SOLVED.iter().any(|s| s.2 == l.formula))
+                        .filter(|l| !l.solved())
                         .any(|l| l.output == out && l.powers.contains_key(input))
                 };
                 let result = match (gives(a, b), gives(b, a)) {
@@ -1098,7 +1105,7 @@ pub(crate) fn relating(a: &str, b: &str) -> Vec<String> {
         return vec![];
     }
     let mut out = vec![];
-    for law in &LIBRARY.laws {
+    for law in LIBRARY.laws.iter().filter(|l| !l.solved()) {
         let has = |q: &str| law.output == q || law.powers.contains_key(q);
         if !has(a) || !has(b) {
             continue;
@@ -1130,7 +1137,7 @@ pub(crate) fn relating(a: &str, b: &str) -> Vec<String> {
 /// The one law that holds all of these quantities.
 pub(crate) fn law_of(quantities: &[&str]) -> Option<&'static str> {
     let names: Vec<&str> = quantities.iter().map(|q| LIBRARY.names.get(&vec![*q]).copied()).collect::<Option<_>>()?;
-    let mut laws = LIBRARY.laws.iter().filter(|l| names.len() > 1 && names.iter().all(|n| l.output == *n || l.powers.contains_key(n)));
+    let mut laws = LIBRARY.laws.iter().filter(|l| !l.solved() && names.len() > 1 && names.iter().all(|n| l.output == *n || l.powers.contains_key(n)));
     let one = laws.next()?;
     laws.next().is_none().then_some(one.id)
 }
