@@ -32,3 +32,17 @@ do not know which program is which. Against the same program without the readers
 6. The session gate loses nothing and has no new wrong answer, and no benchmark falls.
 
 **If it misses, it is not installed.**
+
+## The first count, and why it was not enough
+
+On y and z every bar but the sixth was met, by both judges: right 46 and 48 of 80 where the rules
+alone had 35 and 36, beside the point 8 and 6 where they had 14 and 13, and none of the 20 that
+nobody can answer. But **30 of the 80 questions were not new.** They repeat, in nearly the same
+words, questions of the opened sets, since writers think of the same trivia. On the 50 new ones it
+was right on 26 and 28 (rules 19 and 20) and beside the point on 7 and 5 (rules 8 and 7). By the
+first judge that is over the share that bar 3 allows.
+
+So, written before the next questions exist: the program stays as it is. A new writer writes
+enough questions to replace the 30, and a script takes the first 30 that share less than half of
+their content words with any used before. They are asked once and marked by two new judges. The bars
+are then counted on the 50 and the 30 together, 80 new questions.
