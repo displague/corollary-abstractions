@@ -8,12 +8,11 @@ are available, open the [capability inventory](docs/CAPABILITIES.md).
 Run `python evaluate.py --saved` for the recorded comparison or
 `python evaluate.py` to [replay it locally](docs/CAPABILITIES.md#replay).
 
-**New in [v0.32](docs/RELEASE-v0.32.0.md), repaired in [v0.32.1](docs/RELEASE-v0.32.1.md).** One Rust program. It looks things up in Simple
-English Wikipedia and names the article, does everyday maths, and says which equations of
-other subjects have the same form. Try “What is Ohm's law?”, then “What equations are the
-same as this?”. Of 80 new questions about the world it got 36 right and quoted something
-beside the point for 21. About a third of its chat replies were good.
-See [what is next](docs/ROADMAP-v0.33.md).
+**New in [v0.33](docs/RELEASE-v0.33.0.md).** Two small trained readers check whether a sentence from
+Simple English Wikipedia answers your question. Of 80 new questions it got 42 right, where the
+last version got 35, and quoted something beside the point for 7. You can go on about an answer:
+“the circle one”, “is that proven?”, “where did you get that?”. About a third of its chat replies
+were good. See [what is next](docs/ROADMAP-v0.34.md).
 
 The [v0.29 comparison](docs/RELEASE-v0.29.0.md) follows 22
 configurations through the same 2,032 histories. On 1,250

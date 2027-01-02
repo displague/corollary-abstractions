@@ -1,7 +1,7 @@
 # Take that back
 
-**Design only. Planned for v0.31, not started, and kept for
-[v0.32](ROADMAP-v0.32.md).** Nothing here is built. It rests on
+**Design only, and parked at [v0.33.0](TRIAGE-v0.33.md).** Planned for v0.31, v0.32 and v0.33, and
+never started. Nothing has refuted it. Nothing here is built. It rests on
 [one shared session](adr/0190-live-session.md).
 
 > I have 9 lemons. Bea gave me 4. I bought 6 limes.

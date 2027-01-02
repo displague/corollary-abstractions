@@ -40,6 +40,30 @@
       "purpose": "Must agree before the session answers a story (ADR 0245)."
     },
     {
+      "id": "reader-answers",
+      "group": "session-readers",
+      "url": "https://github.com/displague/corollary-abstractions/releases/download/v0.33.0/answer-reader-v1.bin",
+      "filename": "answer-reader/answer-reader-v1.bin",
+      "sha256": "131b5d423ac15a7c78c9b8860192761e986a9ee73ef6ae798ea9bdb213c3662e",
+      "size_bytes": 23005243,
+      "access": "direct",
+      "license": "CC BY-SA 4.0. Fine-tuned from all-MiniLM-L6-v2 (Apache 2.0) on SQuAD 2.0 (CC BY-SA 4.0). Notices: data_sources/notices/answer-readers.txt.",
+      "verified": "2027-01-01",
+      "purpose": "Judges whether a sentence answers a question (ADR 0256)."
+    },
+    {
+      "id": "reader-answers-second",
+      "group": "session-readers",
+      "url": "https://github.com/displague/corollary-abstractions/releases/download/v0.33.0/answer-second-v1.bin",
+      "filename": "answer-reader/answer-second-v1.bin",
+      "sha256": "184c67a50fe0456bbbe04121cecd8ead8bbed1c0be27886fbe8db292cd8adfc8",
+      "size_bytes": 109765123,
+      "access": "direct",
+      "license": "CC BY-SA 4.0. Fine-tuned from all-mpnet-base-v2 (Apache 2.0) on SQuAD 2.0 (CC BY-SA 4.0). Notices: data_sources/notices/answer-readers.txt.",
+      "verified": "2027-01-01",
+      "purpose": "The second judge of the same. Both are needed (ADR 0256)."
+    },
+    {
       "id": "roles-mawps-train",
       "group": "role-source",
       "url": "https://raw.githubusercontent.com/arkilpatel/SVAMP/78e727689e1c1bebfc4be39c446898e8e10b0518/data/cv_mawps/fold0/train.csv",

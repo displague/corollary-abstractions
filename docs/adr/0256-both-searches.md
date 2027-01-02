@@ -67,6 +67,6 @@ main grain in risotto. On the 30 replacement questions the two programs did equa
 **What is left.** 30 of the 80 are still refused. Misspelled names ("the hobit") and questions that
 ask for a name by what it does ("Which instrument has 88 keys?") are common among them.
 
-**How to get it.** Two files, 23 and 110 MB, trained on SQuAD 2.0 (CC BY-SA 4.0). They are not in
-the repository or in any release yet. `corollary setup` links them where they are found. Without
+**How to get it.** Two files, 23 and 110 MB, trained on SQuAD 2.0 (CC BY-SA 4.0). They are
+attached to [v0.33.0](../RELEASE-v0.33.0.md#assets) with their notices, and are not in the repository. `corollary setup` links them where they are found. Without
 them the program searches by the rules alone, as in v0.32.1. `experiments/answer_reader.py` trains them.

@@ -394,6 +394,9 @@ def _qualify():
     # Rust checks each reader file too, and says nothing if it does not match.
     for source, _, told, count in TRAINED:
         if (BINARY.parent / source.name).is_file() and not re.search(rf"\b{count}\b", native.replay([told])["text"]):
+            # These two read the encyclopedia, which `corollary setup` indexes later.
+            if source.parent.name == "answer-reader" and "Wikipedia, " not in native.replay(["Who wrote Hamlet?"])["text"] + native.replay(["Who wrote Pride and Prejudice?"])["text"]:
+                continue
             raise ValueError(f"{source.name} is in place but the session does not use it")
     incomplete = native.replay(turns[-1:])
     if incomplete["kind"] == "answer" and re.search(r"\b36\b", incomplete["text"]):

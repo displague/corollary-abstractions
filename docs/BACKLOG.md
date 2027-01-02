@@ -34,6 +34,16 @@ or commit history. Each item names the evidence that motivated it.
   the sentence ([0253](adr/0253-knowledge-of-the-world.md)).
 - **OPEN — setup checks the encyclopedia by size, not by its hash.**
 
+- **OPEN — misspelled names, and questions from the other end** ("the hobit", "Which instrument has 88
+  keys?") find nothing. About 30 of 80 new questions get no answer ([0256](adr/0256-both-searches.md)).
+- **OPEN — a true quotation about something narrower**: the Nile *valley* is 760 miles long.
+- **OPEN — writers repeat each other.** 30 of 80 "new" questions were not. Check before asking.
+
+### Parked at v0.33.0
+
+- **Take that back** ([design](DESIGN-take-that-back.md)), and the cookie conversation that needs it:
+  three releases without a start. Not refuted. Reopen when something needs it.
+
 ### Parked at v0.31.0
 
 - **Did my lesson change the answer?** ([design](DESIGN-did-the-lesson-matter.md)):
