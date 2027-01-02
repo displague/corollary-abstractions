@@ -99,7 +99,13 @@ above). `data/` is unchanged.
 
 ## Checks
 
-CHECKS
+- **Python:** 5,394 tests in a clean copy, no failures, 53 skipped.
+- **Rust:** all tests pass, including 100 whole conversations.
+- **Session gate:** three gained, nothing lost, no new wrong answer.
+- **Public tasks:** the same scores as v0.32.1 on all six.
+- **A new copy with an empty cache** was set up by the steps below before the tag. That found a fault:
+  the qualifying step asked the new readers a question before setup had made the index of articles.
+  It was mended, and the sealed record of the scripts was made and read again.
 
 ## Reproduce
 
