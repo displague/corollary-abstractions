@@ -4041,3 +4041,14 @@ them. None of 20 unanswerable questions was answered: what can only quote does n
 
 Three readings of chat by new writers gave 38%, 34% and 32% good replies, with every fault we
 could find repaired in between. The repairs fitted the writers they came from.
+
+## Strangers write the same quiz
+
+*2027-01-01. [ADR 0256](adr/0256-both-searches.md)*
+
+Two writers who had seen nothing wrote 80 questions. 30 of them were, in nearly the same words, in
+five earlier sets. With them the new search looked 11 answers better, and without them 7. Compare a
+new set with every opened one before asking it.
+
+Two searches that are equally often right can be right on different questions: 8 each way, of 80.
+Where both chose one sentence and each was a little unsure, the sentence was nearly always right.

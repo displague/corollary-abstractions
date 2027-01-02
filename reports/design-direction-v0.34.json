@@ -1,0 +1,179 @@
+{
+ "schema": "design_direction_receipt.v1",
+ "cycle": "v0.34",
+ "status": "complete",
+ "date": "2027-01-01",
+ "design": "docs/DESIGN-which-is-taller.md",
+ "brief_on_file": "reports/design-direction-v0.34-brief.txt",
+ "brief_sha256_canonical_lf": "f0e60e6baafafa839091a582c32fa73a75a3a62bed54b9f42b8b26c0a69644a8",
+ "enforced_isolation_mode": {
+  "channel": "Claude Code 2.1.330 headless, three independent empty non-Git working directories, one fresh session per series resumed for its later rounds.",
+  "flags": [
+   "--strict-mcp-config",
+   "--safe-mode",
+   "--permission-mode dontAsk",
+   "--disable-slash-commands",
+   "--tools \"\"",
+   "--disallowedTools covering file, shell, network, agent, notebook, skill and tool discovery"
+  ],
+  "limits": "Host tools existed but were disabled at the model interface. Inference and authentication require network access. Each round reported one turn and no permission denials."
+ },
+ "exclusion_cards": [
+  {
+   "card": 1,
+   "lines": [
+    "EXCLUDED TERRITORY from an earlier inquiry. No repeat of any problem boundary, mechanism or success shape below. A change of algorithm, wording or medium does not count. Disclose and replace any drift.",
+    "Chained sources | join two sourced statements through a shared middle | a two-step explanation",
+    "Choosing among options | rule out each option by a recorded value | a shortlist with reasons",
+    "Clashing statements | find that two things a person said cannot both hold | the person picks one and answers change",
+    "Playing a part | a fixed world and what one character could know | interrogation without leaks",
+    "New wording | build a sentence by grammar from a checked record and have readers recover the record | the sentence says exactly the record"
+   ],
+   "sha256_canonical_lf_no_trailing_newline": "b4de844b6b832f8c79d90539e786f00f7c74da28d1ac2b38d0a4da6938e8fdf0"
+  },
+  {
+   "card": 2,
+   "lines": [
+    "EXCLUDED TERRITORY from a second inquiry, under the same terms.",
+    "Tipping points | find where a comparison reverses | a boundary in place of a result",
+    "Silence | account for every earlier sentence | it may say that something was never told",
+    "General claims | search for a case that breaks a person's rule | a counterexample they accept",
+    "Trust in a source | offer a safe home measurement with a rival prediction | the person checks the world",
+    "A shared plan | change one item and prove the rest untouched | an edit without side effects"
+   ],
+   "sha256_canonical_lf_no_trailing_newline": "af438355e6320e8da09442c21e5fa30e40c47aff2ad6066b072b555cbcce0fee"
+  }
+ ],
+ "notes": [
+  "SHA-256 covers UTF-8, canonical LF, without trailing newline.",
+  "Series two opened after series one round one ended, and series three after series two round one ended.",
+  "The later prompts, proposals and responses are private."
+ ],
+ "series": [
+  {
+   "number": 1,
+   "provider": "Anthropic",
+   "model": "claude-sonnet-5-6",
+   "session_id": "c8cfad72-6fe7-416b-a430-8a715e3d1244",
+   "rounds": [
+    {
+     "round": "1",
+     "prompt_sha256": "f0e60e6baafafa839091a582c32fa73a75a3a62bed54b9f42b8b26c0a69644a8",
+     "start_utc": "2027-01-01T23:53:46.490919+00:00",
+     "end_utc": "2027-01-01T23:54:11.935117+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "2",
+     "prompt_sha256": "d49d23016e4d4bf69e468883628a2f22a1b4a787c0d74bb94527b83befb1d77e",
+     "start_utc": "2027-01-01T23:54:28.101465+00:00",
+     "end_utc": "2027-01-01T23:54:58.663100+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "3",
+     "prompt_sha256": "417c2fb31313157d61549efe7534b271dd27f59048c64c1534c9ddcb2e1b3ea4",
+     "start_utc": "2027-01-01T23:55:19.118042+00:00",
+     "end_utc": "2027-01-01T23:55:49.516129+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "provider": "Anthropic",
+   "model": "claude-sonnet-5-6",
+   "session_id": "e215eb95-62cd-4254-bd95-6ffddb6b51dc",
+   "rounds": [
+    {
+     "round": "1",
+     "prompt_sha256": "73370364796247cfa9389421695407b4b7ab2b033ded057ea153f2b797af412b",
+     "start_utc": "2027-01-01T23:54:28.103233+00:00",
+     "end_utc": "2027-01-01T23:55:01.754945+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "2",
+     "prompt_sha256": "836e8ed359c7d505d237d8381a2dd81dcac0ce000ec923ed9ec355e689ff6cbc",
+     "start_utc": "2027-01-01T23:55:19.121345+00:00",
+     "end_utc": "2027-01-01T23:55:48.893023+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "3",
+     "prompt_sha256": "284a577e5b00bd424643c098d7cb83511b892d651ba219522545662bbe6ad853",
+     "start_utc": "2027-01-01T23:56:13.546710+00:00",
+     "end_utc": "2027-01-01T23:56:38.208920+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "provider": "Anthropic",
+   "model": "claude-sonnet-5-6",
+   "session_id": "0d73319e-a216-4b88-a780-26876b141cfe",
+   "rounds": [
+    {
+     "round": "1",
+     "prompt_sha256": "acaa75f05968b204bc73327e8f2bbf96093d16ee3afc1581787b9196aa85232e",
+     "start_utc": "2027-01-01T23:55:19.128333+00:00",
+     "end_utc": "2027-01-01T23:55:51.915858+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "2",
+     "prompt_sha256": "ee8f29614f2c2094391ddf450d75916707dcb4a11f3e823122b5da49ca80a08a",
+     "start_utc": "2027-01-01T23:56:13.559354+00:00",
+     "end_utc": "2027-01-01T23:56:45.827647+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    },
+    {
+     "round": "3",
+     "prompt_sha256": "cac6baba9dc7c997d8ddd5a2803aa5ff29f0f9cb2901cc8f5ed020dc7d737589",
+     "start_utc": "2027-01-01T23:56:45.912509+00:00",
+     "end_utc": "2027-01-01T23:57:08.125650+00:00",
+     "model_used": [
+      "claude-sonnet-5-6"
+     ]
+    }
+   ]
+  }
+ ],
+ "incumbent": "docs/DESIGN-take-that-back.md, parked by the v0.33 plan's own rule: not started in its cycle.",
+ "adversarial_review": {
+  "status": "findings_resolved",
+  "model": "claude-sonnet-5-6",
+  "context": "Read-only repository access. The reviewer was told what to check and wrote none of the design.",
+  "findings": {
+   "blocking": 3,
+   "should_fix": 4,
+   "minor": 1
+  },
+  "resolved": [
+   "The blind rival could be cleared by one wrong verdict. It is now compared by its right answers.",
+   "There was no answer key. An outsider now commits it first.",
+   "The session gate holds no questions about the world. The opened ones are run again, on all three routes.",
+   "The number needed is set beside what two single questions would give, and the hand trial is stricter.",
+   "The reader files are frozen by checksum, and their absence is handled.",
+   "A refusal must name the right side and reason.",
+   "Early and uncertain years are in the gate."
+  ]
+ }
+}

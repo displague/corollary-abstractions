@@ -1,3 +1,7 @@
+> **Closed at [v0.33.0](RELEASE-v0.33.0.md).** The answer-checking reader (§1.1) and the six small
+> features of §3b shipped. The [triage](TRIAGE-v0.33.md) says where each item went. Taking a fact
+> back (§2) is in the [backlog](BACKLOG.md). The rest is [v0.34](ROADMAP-v0.34.md).
+
 # Roadmap v0.33: does that answer it?
 
 [Release](RELEASE-v0.32.0.md) · [Triage](TRIAGE-v0.32.md) ·
@@ -14,8 +18,8 @@ Chosen first by the owner.
 
 1. **Done: the answer-checking reader, beside the rules** ([ADR 0256](adr/0256-both-searches.md)).
    Alone it missed its bar by one answer ([ADR 0254](adr/0254-does-it-answer.md)). Together they are
-   right on 42 of 80 new questions where the rules were right on 35. A release must still carry
-   the two files, with their notices.
+   right on 42 of 80 new questions where the rules were right on 35. v0.33.0 carries the two
+   files, with their notices.
 2. The same reader on stories that do not settle their question (v0.32 §2).
 3. **Composed replies.** A suggestion, a sentence with a given word, a kind word. Three
    rounds of patterns left good replies at a third. No design yet, and no fourth round.
